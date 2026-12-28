@@ -149,7 +149,8 @@ class WavADMReader:
         if packformatref_elem is not None:
             packformat_id = packformatref_elem.text
         else:
-            packformat_id = None
+            # Object-based streams may refer only to the channel in AXML.
+            packformat_id = channel_info.pack_ref.rstrip("\x00") or None
 
         if channelformat_id:
             channelformat_elem = afext.find(
