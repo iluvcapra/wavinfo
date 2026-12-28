@@ -12,7 +12,7 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -30,7 +30,9 @@ jobs:
         python -m pip install --group dev
         python -m pip install .
     - name: Setup FFmpeg
-      uses: federicocarboni/setup-ffmpeg@v3.1
+      uses: AnimMouse/setup-ffmpeg@v1
+ #   - name: Setup FFmpeg
+ #     uses: federicocarboni/setup-ffmpeg@v3.1
     - name: Test with pytest
       run: |
         pytest
